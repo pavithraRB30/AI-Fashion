@@ -1,0 +1,52 @@
+name: Deploy Node.js App to EC2
+
+on:
+  push:
+    branches: 
+      - main 
+
+jobs: 
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v3
+
+      - name: Copy files to EC2
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "." # repo root
+          target: "/home/ubuntu/ai-fashion-frontend"
+
+
+
+      - name: SSH into EC2 and run Node.js apps
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd /home/ubuntu/ai-fashion-frontend
+
+            echo "Installing frontend deps..."
+            npm install
+
+            echo "Installing backend deps..."
+            cd tryon-backend
+            npm install
+            cd ..
+
+            echo "Killing old node processes..."
+            pkill node || true
+
+            echo "🚀 Starting frontend..."
+            nohup npm start > frontend.log 2>&1 &
+
+            echo "🚀 Starting backend..."
+            cd tryon-backend
+            nohup node server.js > backend.log 2>&1 &

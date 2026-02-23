@@ -1,0 +1,69 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f0f2f5;
+  padding: 20px;
+}
+
+.gallery-container h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.tryon-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.tryon-card img {
+  width: 100%;
+  object-fit: cover;
+  height: auto;
+}
+
+.feedback {
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  border-top: 1px solid #eee;
+}
+
+.feedback span {
+  display: flex;
+  align-items: center;
+}
+
+.feedback .positive {
+  color: green;
+}
+
+.feedback .negative {
+  color: red;
+}
+
+.comments {
+  padding: 10px 15px;
+  border-top: 1px solid #eee;
+  font-size: 14px;
+  background-color: #fafafa;
+}
+
+.comment {
+  margin-bottom: 8px;
+}
+
+.comment strong {
+  color: #333;
+}

@@ -1,0 +1,183 @@
+.shared-page-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Center content vertically */
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+/* --- Content Wrapper (White Content Block) --- */
+.shared-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  border-radius: 36px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); 
+  max-width: 1000px; /* Reduced max width for focused look */
+  width: 100%;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .shared-content-wrapper {
+    flex-direction: row; /* Two-column on larger screens */
+  }
+}
+
+/* --- Image Section --- */
+.shared-image-section {
+  flex: 1.3; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .shared-image-section {
+    border-right: 1px solid #eee;
+  }
+}
+
+.try-on-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 16px 48px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+.try-on-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(102, 126, 234, 0.7);
+}
+
+.shared-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+/* --- Details Section --- */
+.shared-details-section {
+  flex: 1; 
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  background-color: #fcfcfc;
+  gap: 10px; /* Spacing between main detail blocks */
+}
+
+@media (min-width: 768px) {
+  .shared-details-section {
+    padding: 40px;
+  }
+}
+
+.product-brand {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.product-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 10px 0;
+  line-height: 1.2;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee; /* Separator */
+}
+
+/* --- Price Info --- */
+.price-info {
+  margin-bottom: 25px;
+}
+
+.current-price {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #333;
+}
+
+/* --- Description Section --- */
+.description-section {
+  padding-top: 15px;
+  border-top: 1px solid #eee; /* Separator for description */
+}
+
+.description-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 10px 0;
+}
+
+.product-description {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.product-description.no-description {
+  font-style: italic;
+  color: #888;
+}
+
+
+/* --- Loading & Error States --- */
+.loading-page, .error-page {
+  background-color: #f5f5f6;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.loading-spinner {
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+.loading-text {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.error-message h2 {
+  color: #dc3545;
+}
+
+.home-button {
+  background-color: #007bff;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.home-button:hover {
+  background-color: #0056b3;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
